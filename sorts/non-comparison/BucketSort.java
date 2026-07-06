@@ -29,6 +29,8 @@ public class BucketSort {
 		ListIterator<Integer> itr = null;
 		j = 0;
 		for (i = 0; i < lists.length; i++) {
+			if (lists[i] == null) // empty bucket
+				continue;
 			itr = lists[i].listIterator();
 			while (itr.hasNext())
 				nums[j++] = itr.next();

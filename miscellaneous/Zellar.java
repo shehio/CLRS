@@ -21,7 +21,7 @@ public class Zellar {
 		int k = year % 100;
 		int j = year / 100;
 		int ret = day + 13 * (month + 1) / 5 + k + k / 4 + j / 4 - 2 * j;
-		return map.get(ret % 7);
+		return map.get(((ret % 7) + 7) % 7); // normalize: ret can be negative, and Java's % keeps the sign
 	}
 
 	public static void main(String[] args) {
