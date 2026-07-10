@@ -1,0 +1,17 @@
+# Compiled class files
+*.class
+
+# Package files
+*.jar
+*.war
+
+# IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+*.swp
+
+# OS files
+.DS_Store
