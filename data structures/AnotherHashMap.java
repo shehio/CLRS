@@ -26,10 +26,11 @@ public class AnotherHashMap<k, v> {
 		int place = key.hashCode() % size;
 		if (place < 0)
 			place = -place;
-		while (table[place] != null && table[place].key != key)
+		while (table[place] != null && !table[place].key.equals(key))
 			place = (place + 1) % size;
+		if (table[place] == null)
+			capacity++;
 		table[place] = entry;
-		capacity++;
 		return true;
 	}
 
@@ -38,11 +39,11 @@ public class AnotherHashMap<k, v> {
 		if (place < 0)
 			place = -place;
 		int trials = 0;
-		while (table[place] != null && table[place].key != key && trials < size) {
+		while (table[place] != null && !table[place].key.equals(key) && trials < size) {
 			place = (place + 1) % size;
 			trials++;
 		}
-		return (trials == size) ? null : (v) table[place].value; // maybe null
+		return (trials == size || table[place] == null) ? null : (v) table[place].value;
 	}
 
 	public String toString() {

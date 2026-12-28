@@ -32,9 +32,9 @@ public class HashMap<k, v> {
 			Table[place] = entry;
 		else {
 			Entry itr = Table[place];
-			while (itr.key != key && itr.next != null)
+			while (!itr.key.equals(key) && itr.next != null)
 				itr = itr.next;
-			if (itr.key == key)
+			if (itr.key.equals(key))
 				itr.value = value;
 			else
 				itr.next = entry;
@@ -51,7 +51,7 @@ public class HashMap<k, v> {
 		if (Table[place] == null)
 			return null;
 		Entry itr = Table[place];
-		while (itr != null && itr.key != key)
+		while (itr != null && !itr.key.equals(key))
 			itr = itr.next;
 		if (itr == null)
 			return null;
@@ -66,13 +66,13 @@ public class HashMap<k, v> {
 			place = -place;
 		if (Table[place] == null)
 			return;
-		if (Table[place].key == key)
+		if (Table[place].key.equals(key))
 			Table[place] = Table[place].next;
 		else {
 			Entry itr = Table[place];
-			while (itr.next != null && itr.next.key != key)
+			while (itr.next != null && !itr.next.key.equals(key))
 				itr = itr.next;
-			if (itr.next.key == key)
+			if (itr.next != null)
 				itr.next = itr.next.next;
 		}
 	}
