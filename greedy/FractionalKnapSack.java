@@ -18,9 +18,9 @@ public class FractionalKnapSack {
 		Pair[] pairs = new Pair[prices.length];
 		for (int i = 0; i < prices.length; i++)
 			pairs[i] = new Pair(prices[i], weights[i]);
-		Arrays.sort(pairs, (p1, p2) -> (int) (p2.price / p2.weight - p1.price / p1.weight));
+		Arrays.sort(pairs, (p1, p2) -> Double.compare(p2.price / p2.weight, p1.price / p1.weight));
 		int j = 0;
-		while (bag > 0) {
+		while (bag > 0 && j < pairs.length) {
 			if (bag > pairs[j].weight) {
 				ret += pairs[j].price;
 				bag -= pairs[j].weight;
