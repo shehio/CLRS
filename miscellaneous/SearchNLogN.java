@@ -12,7 +12,7 @@ public class SearchNLogN {
 
 	public boolean search(final String pattern) {
 		int index = Arrays.binarySearch(suffixes, pattern);
-		if (index > 0)
+		if (index >= 0)
 			return true;
 		index = -(index + 1);
 		return (index < suffixes.length && suffixes[index].startsWith(pattern));
